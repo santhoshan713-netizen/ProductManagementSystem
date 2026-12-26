@@ -17,4 +17,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Sample data for the design. Replaced by the controller later.
+Route::get('/products', function () {
+    $products = collect([
+        (object) ['id' => 1, 'title' => 'Wireless Headphones', 'description' => 'Comfortable headphones with clear sound.', 'price' => 12500, 'image_path' => null],
+        (object) ['id' => 2, 'title' => 'Laptop Stand', 'description' => 'Adjustable aluminium stand for your desk.', 'price' => 4800, 'image_path' => null],
+        (object) ['id' => 3, 'title' => 'USB Keyboard', 'description' => 'Full-size keyboard with quiet keys.', 'price' => 3200, 'image_path' => null],
+    ]);
+
+    return view('products.index', compact('products'));
+})->middleware('auth')->name('products.index');
+
 require __DIR__.'/auth.php';
