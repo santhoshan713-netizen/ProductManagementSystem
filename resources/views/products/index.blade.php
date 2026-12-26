@@ -2,10 +2,15 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="text-xl font-semibold text-gray-800">Products</h2>
-            <a href="{{ url('/products/create') }}"
-                class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">
-                + Add Product
-            </a>
+            @can('create products')
+                <a href="{{ url('/products/create') }}"
+                    class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">
+                    + Add Product
+                </a>
+            @endcan
+            @role('Viewer')
+                <span class="text-sm text-gray-500">Read-only access</span>
+            @endrole
         </div>
     </x-slot>
 
@@ -41,14 +46,18 @@
                             <div class="mt-4 flex items-center gap-4 border-t pt-4 text-sm font-medium">
                                 <a href="{{ url('/products/' . $product->id) }}"
                                     class="text-gray-700 hover:underline">View</a>
-                                <a href="{{ url('/products/' . $product->id . '/edit') }}"
-                                    class="text-blue-700 hover:underline">Edit</a>
-                                <form method="POST" action="{{ url('/products/' . $product->id) }}" class="ml-auto"
-                                    onsubmit="return confirm('Delete this product?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="text-red-600 hover:underline">Delete</button>
-                                </form>
+                                @can('edit products')
+                                    <a href="{{ url('/products/' . $product->id . '/edit') }}"
+                                        class="text-blue-700 hover:underline">Edit</a>
+                                @endcan
+                                @can('delete products')
+                                    <form method="POST" action="{{ url('/products/' . $product->id) }}"
+                                        class="ml-auto" onsubmit="return confirm('Delete this product?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="text-red-600 hover:underline">Delete</button>
+                                    </form>
+                                @endcan
                             </div>
                         </div>
                     </div>
