@@ -28,4 +28,12 @@ Route::get('/products', function () {
     return view('products.index', compact('products'));
 })->middleware('auth')->name('products.index');
 
+Route::view('/products/create', 'products.create')->middleware('auth')->name('products.create');
+
+Route::get('/products/{id}/edit', function ($id) {
+    $product = (object) ['id' => $id, 'title' => 'Wireless Headphones', 'description' => 'Comfortable headphones with clear sound.', 'price' => 12500, 'image_path' => null];
+
+    return view('products.edit', compact('product'));
+})->middleware('auth')->name('products.edit');
+
 require __DIR__.'/auth.php';
