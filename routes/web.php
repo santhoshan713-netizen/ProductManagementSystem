@@ -36,4 +36,10 @@ Route::get('/products/{id}/edit', function ($id) {
     return view('products.edit', compact('product'));
 })->middleware('auth')->name('products.edit');
 
+Route::get('/products/{id}', function ($id) {
+    $product = (object) ['id' => $id, 'title' => 'Wireless Headphones', 'description' => 'Comfortable headphones with clear sound.', 'price' => 12500, 'image_path' => null];
+
+    return view('products.show', compact('product'));
+})->middleware('auth')->name('products.show');
+
 require __DIR__.'/auth.php';
